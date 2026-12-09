@@ -35,6 +35,7 @@
 #cmakedefine HAVE_BIG_ENDIAN 1
 #cmakedefine HAVE_CHROOT 1
 #cmakedefine HAVE_CLOSE_RANGE 1
+#cmakedefine HAVE_EXPLICIT_BZERO 1
 #cmakedefine HAVE_SETGROUPS 1
 
 #cmakedefine HAVE_SYS_INOTIFY_H 1

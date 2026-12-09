@@ -144,7 +144,11 @@ void srs_free(srs_t* srs)
     int i;
     for (i = 0; i < srs->numsecrets; i++)
     {
+#ifdef HAVE_EXPLICIT_BZERO
+        explicit_bzero(srs->secrets[i], strlen(srs->secrets[i]));
+#else
         memset(srs->secrets[i], 0, strlen(srs->secrets[i]));
+#endif
         srs_f_free(srs->secrets[i]);
         srs->secrets[i] = 0;
     }

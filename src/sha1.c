@@ -403,7 +403,11 @@ void srs_hmac_init(srs_hmac_ctx_t* ctx, char* secret, unsigned len)
         ctx->opad[i] ^= secret[i];
     }
 
+#ifdef HAVE_EXPLICIT_BZERO
+    explicit_bzero(sbuf, SHA_BLOCKSIZE);
+#else
     memset(sbuf, 0, SHA_BLOCKSIZE);
+#endif
 
     sha_init(&ctx->sctx);
     sha_update(&ctx->sctx, (sha_byte*)ctx->ipad, SHA_BLOCKSIZE);
