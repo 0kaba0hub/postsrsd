@@ -159,7 +159,10 @@ void srs_free(srs_t* srs)
 int srs_add_secret(srs_t* srs, const char* secret)
 {
     int newlen = (srs->numsecrets + 1) * sizeof(char*);
-    srs->secrets = (char**)srs_f_realloc(srs->secrets, newlen);
+    char** newsecrets = srs_f_realloc(srs->secrets, newlen);
+    if (newsecrets == NULL)
+        return SRS_EBUFTOOSMALL;
+    srs->secrets = newsecrets;
     srs->secrets[srs->numsecrets++] = strdup(secret);
     return SRS_SUCCESS;
 }
