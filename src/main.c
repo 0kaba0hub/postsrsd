@@ -691,17 +691,17 @@ static bool setup_state(int argc, char** argv, postsrsd_t* state)
         goto fail;
     if (cfg_getbool(new_state.cfg, "seccomp"))
     {
-        state->sandbox = sandbox_init();
-        if (state->sandbox != NULL)
+        new_state.sandbox = sandbox_init();
+        if (new_state.sandbox != NULL)
         {
-            if (cfg_getint(state->cfg, "original-envelope")
+            if (cfg_getint(new_state.cfg, "original-envelope")
                 == SRS_ENVELOPE_DATABASE)
             {
 
-                if (!sandbox_allow_database(state->sandbox))
+                if (!sandbox_allow_database(new_state.sandbox))
                 {
-                    sandbox_release(state->sandbox);
-                    state->sandbox = NULL;
+                    sandbox_release(new_state.sandbox);
+                    new_state.sandbox = NULL;
                 }
             }
         }
