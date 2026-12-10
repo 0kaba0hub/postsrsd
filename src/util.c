@@ -974,6 +974,15 @@ void log_fatal(const char* fmt, ...)
     exit(EXIT_FAILURE);
 }
 
+void memory_scrub(void* data, size_t length)
+{
+#ifdef HAVE_EXPLICIT_BZERO
+    explicit_bzero(data, length);
+#else
+    memset(data, 0, length);
+#endif
+}
+
 bool sd_notify(const char* fmt, ...)
 {
     char message[128];

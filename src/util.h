@@ -72,6 +72,8 @@ bool domain_set_add(domain_set_t* D, const char* domain);
 bool domain_set_contains(domain_set_t* D, const char* domain);
 void domain_set_destroy(domain_set_t* D);
 
+void memory_scrub(void* data, size_t length);
+
 pid_set_t* pid_set_create();
 size_t pid_set_size(pid_set_t* P);
 bool pid_set_add(pid_set_t* P, pid_t pid);

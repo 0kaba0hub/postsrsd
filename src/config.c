@@ -333,11 +333,13 @@ srs_t* srs_from_config(cfg_t* cfg)
                                   srs_strerror(err));
                         srs_free(srs);
                         fclose(f);
+                        memory_scrub(buffer, sizeof(buffer));
                         return NULL;
                     }
                 }
             }
             fclose(f);
+            memory_scrub(buffer, sizeof(buffer));
         }
         else
         {

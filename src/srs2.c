@@ -21,6 +21,7 @@
 #include "srs2.h"
 
 #include "sha1.h"
+#include "util.h"
 
 #include <ctype.h>
 #include <stdarg.h>
@@ -146,11 +147,7 @@ void srs_free(srs_t* srs)
     int i;
     for (i = 0; i < srs->numsecrets; i++)
     {
-#ifdef HAVE_EXPLICIT_BZERO
-        explicit_bzero(srs->secrets[i], strlen(srs->secrets[i]));
-#else
-        memset(srs->secrets[i], 0, strlen(srs->secrets[i]));
-#endif
+        memory_scrub(srs->secrets[i], strlen(srs->secrets[i]));
         srs_f_free(srs->secrets[i]);
         srs->secrets[i] = 0;
     }
@@ -166,7 +163,11 @@ int srs_add_secret(srs_t* srs, const char* secret)
     int newlen = (srs->numsecrets + 1) * sizeof(char*);
     char** newsecrets = srs_f_realloc(srs->secrets, newlen);
     if (newsecrets == NULL)
+    {
+        memory_scrub(copy_of_secret, strlen(copy_of_secret));
+        free(copy_of_secret);
         return SRS_EOUTOFMEMORY;
+    }
     srs->secrets = newsecrets;
     srs->secrets[srs->numsecrets++] = copy_of_secret;
     return SRS_SUCCESS;

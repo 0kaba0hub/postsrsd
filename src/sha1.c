@@ -21,6 +21,7 @@
 #include "sha1.h"
 
 #include "postsrsd_build_config.h"
+#include "util.h"
 
 #include <string.h> /* memcpy, strcpy, memset */
 
@@ -403,11 +404,7 @@ void srs_hmac_init(srs_hmac_ctx_t* ctx, char* secret, unsigned len)
         ctx->opad[i] ^= secret[i];
     }
 
-#ifdef HAVE_EXPLICIT_BZERO
-    explicit_bzero(sbuf, SHA_BLOCKSIZE);
-#else
-    memset(sbuf, 0, SHA_BLOCKSIZE);
-#endif
+    memory_scrub(sbuf, SHA_BLOCKSIZE);
 
     sha_init(&ctx->sctx);
     sha_update(&ctx->sctx, (sha_byte*)ctx->ipad, SHA_BLOCKSIZE);
@@ -427,4 +424,6 @@ void srs_hmac_fini(srs_hmac_ctx_t* ctx, char* out)
     sha_update(&ctx->sctx, (sha_byte*)ctx->opad, SHA_BLOCKSIZE);
     sha_update(&ctx->sctx, buf, SHA_DIGESTSIZE);
     sha_final((sha_byte*)out, &ctx->sctx);
+    memory_scrub(ctx->ipad, SHA_BLOCKSIZE);
+    memory_scrub(ctx->opad, SHA_BLOCKSIZE);
 }
