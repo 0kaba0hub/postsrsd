@@ -243,7 +243,7 @@ class PostSRSd:
         self._tmpdir.cleanup()
 
     def connect(self) -> socket.socket:
-        assert self._proc is not None, "cannot reload daemon if it is not running"
+        assert self._proc is not None, "cannot connect to daemon if it is not running"
         retcode = self._proc.poll()
         while retcode is None:
             try:
