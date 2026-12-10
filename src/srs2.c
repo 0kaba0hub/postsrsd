@@ -81,6 +81,8 @@ const char* srs_strerror(int code)
             return "No secrets in SRS configuration.";
         case SRS_ESEPARATORINVALID:
             return "Invalid separator suggested.";
+        case SRS_EOUTOFMEMORY:
+            return "Out of memory.";
 
         /* Input errors */
         case SRS_ENOSENDERATSIGN:
@@ -158,12 +160,15 @@ void srs_free(srs_t* srs)
 
 int srs_add_secret(srs_t* srs, const char* secret)
 {
+    char* copy_of_secret = strdup(secret);
+    if (copy_of_secret == NULL)
+        return SRS_EOUTOFMEMORY;
     int newlen = (srs->numsecrets + 1) * sizeof(char*);
     char** newsecrets = srs_f_realloc(srs->secrets, newlen);
     if (newsecrets == NULL)
-        return SRS_EBUFTOOSMALL;
+        return SRS_EOUTOFMEMORY;
     srs->secrets = newsecrets;
-    srs->secrets[srs->numsecrets++] = strdup(secret);
+    srs->secrets[srs->numsecrets++] = copy_of_secret;
     return SRS_SUCCESS;
 }
 

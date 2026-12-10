@@ -325,7 +325,17 @@ srs_t* srs_from_config(cfg_t* cfg)
                 if (crlf != NULL)
                     *crlf = 0;
                 if (NONEMPTY_STRING(secret))
-                    srs_add_secret(srs, secret);
+                {
+                    int err = srs_add_secret(srs, secret);
+                    if (err != SRS_SUCCESS)
+                    {
+                        log_error("failed to add secrets: %s",
+                                  srs_strerror(err));
+                        srs_free(srs);
+                        fclose(f);
+                        return NULL;
+                    }
+                }
             }
             fclose(f);
         }
