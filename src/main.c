@@ -705,7 +705,7 @@ static bool setup_state(int argc, char** argv, postsrsd_t* state)
                 }
             }
         }
-        if (state->sandbox == NULL)
+        if (new_state.sandbox == NULL)
             log_warn("seccomp sandbox is unavailable");
     }
     if (!check_unprivileged_work(&new_state))
