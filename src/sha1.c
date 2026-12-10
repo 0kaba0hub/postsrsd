@@ -260,10 +260,9 @@ static void sha_init(SHA_INFO* sha_info)
 
 /* update the SHA digest */
 
-static void sha_update(SHA_INFO* sha_info, const sha_byte* buffer, int count)
+static void sha_update(SHA_INFO* sha_info, const sha_byte* buffer, ULONG count)
 {
-    int i;
-    ULONG clo;
+    ULONG i, clo;
 
     clo = T32(sha_info->count_lo + ((ULONG)count << 3));
     if (clo < sha_info->count_lo)
